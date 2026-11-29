@@ -2,6 +2,8 @@ node_modules/
 dist/
 .test-artifacts/
 .xlsx-work/
+extension.zip
+extensionV2.0.zip
 # Saved pages contain private session parameters; never distribute them.
 *.html
 *_files/
