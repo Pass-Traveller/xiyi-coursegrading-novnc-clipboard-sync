@@ -17,10 +17,24 @@ const messages = {
 const status = document.getElementById('status');
 const toggle = document.getElementById('toggle');
 const exportLog = document.getElementById('export-log');
+const update = document.getElementById('update');
+const updateText = document.getElementById('update-text');
+const updateOpen = document.getElementById('update-open');
 let tabId;
 let enabled = false;
 let eligible = false;
 let busy = false;
+function renderUpdate(info) {
+  update.hidden = !info;
+  if (info) updateText.textContent = `发现新版本 v${info.version}${info.name ? `：${info.name}` : ''}`;
+  updateOpen.onclick = () => { if (info?.url) void chrome.tabs.create({ url: info.url }); };
+}
+async function refreshUpdate() {
+  try {
+    const response = await chrome.runtime.sendMessage({ type: 'CHECK_UPDATE' });
+    renderUpdate(response?.update?.available ? response.update : null);
+  } catch { renderUpdate(null); }
+}
 function render(state) {
   enabled = Boolean(state.enabled);
   status.textContent = eligible ? (messages[state.code] || messages.SYNC_FAILED) + (state.detail || '') : messages.NOT_PLATFORM;
@@ -76,3 +90,4 @@ chrome.storage.onChanged.addListener((changes, area) => {
   if (area === 'session' && changes[`tab:${tabId}`] && !busy) void refresh();
 });
 void chrome.tabs.query({ active: true, currentWindow: true }).then(tabs => { tabId = tabs[0]?.id; return refresh(); });
+void refreshUpdate();

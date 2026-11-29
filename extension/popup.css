@@ -5,6 +5,8 @@ h1 { font-size: 19px; margin: 0 0 12px; }
 p { margin: 10px 0; }
 .intro { color: #455752; }
 #status { margin: 18px 0 14px; padding: 12px; border: 1px solid #d7e5df; border-radius: 8px; background: white; }
+#update { margin: 12px 0 14px; padding: 12px; border: 1px solid #e4c77e; border-radius: 8px; background: #fff9e8; color: #684d12; }
+#update .secondary { margin-top: 9px; }
 #status[data-level="error"], #status[data-level="warning"] { color: #8b361d; background: #fff5ee; border-color: #edc8b5; }
 button { width: 100%; padding: 10px 14px; border: 0; border-radius: 7px; background: #18705b; color: white; font: inherit; font-weight: 600; cursor: pointer; }
 button:disabled { opacity: .5; cursor: default; }

@@ -4,8 +4,8 @@
   "version": "1.0.6",
   "description": "自动识别学校 CourseGrading 实验桌面并同步 Unicode 文本剪贴板，支持多行文本。",
   "minimum_chrome_version": "116",
-  "permissions": ["clipboardRead", "clipboardWrite", "offscreen", "storage", "scripting"],
-  "host_permissions": ["http://10.166.24.5/*"],
+  "permissions": ["clipboardRead", "clipboardWrite", "offscreen", "storage", "scripting", "alarms"],
+  "host_permissions": ["http://10.166.24.5/*", "https://api.github.com/*"],
   "background": { "service_worker": "background.js" },
   "content_scripts": [{
     "matches": ["http://10.166.24.5/exp/doexpDeskDocker.jsp*"],

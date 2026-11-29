@@ -4,7 +4,7 @@ const { execFileSync } = require('node:child_process');
 const root = path.resolve(__dirname, '..');
 execFileSync(process.execPath, [path.join(__dirname, 'check.cjs')], { stdio: 'inherit' });
 const version = JSON.parse(fs.readFileSync(path.join(root, 'extension/manifest.json'))).version;
-const files = ['manifest.json', 'auto-start.js', 'sync-core.js', 'diagnostics.js', 'broker.js', 'background.js', 'content.js', 'page-bridge.js', 'offscreen.html', 'offscreen.js', 'popup.html', 'popup.css', 'popup.js'];
+const files = ['manifest.json', 'auto-start.js', 'sync-core.js', 'diagnostics.js', 'broker.js', 'background.js', 'update-check.js', 'content.js', 'page-bridge.js', 'offscreen.html', 'offscreen.js', 'popup.html', 'popup.css', 'popup.js'];
 const dist = path.join(root, 'dist');
 fs.mkdirSync(dist, { recursive: true });
 const target = path.join(dist, `xiyi-clipboard-sync-${version}.zip`);

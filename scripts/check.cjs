@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '../extension');
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'), 'utf8'));
 assert.equal(manifest.manifest_version, 3);
-assert.deepEqual(manifest.host_permissions, ['http://10.166.24.5/*']);
+assert.deepEqual(manifest.host_permissions, ['http://10.166.24.5/*', 'https://api.github.com/*']);
 assert.deepEqual(manifest.content_scripts.map(script => script.matches), [['http://10.166.24.5/exp/doexpDeskDocker.jsp*']], 'Autodetection must stay limited to the school experiment endpoint');
 for (const script of manifest.content_scripts) for (const file of script.js) assert.ok(fs.existsSync(path.join(root, file)));
 assert.equal(manifest.externally_connectable, undefined);

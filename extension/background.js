@@ -1,8 +1,17 @@
 'use strict';
-importScripts('sync-core.js', 'diagnostics.js', 'broker.js');
+importScripts('sync-core.js', 'diagnostics.js', 'broker.js', 'update-check.js');
 const broker = XiyiBroker.createBroker(chrome);
+const releaseChecker = XiyiUpdate.createReleaseChecker(chrome);
 chrome.runtime.onMessage.addListener((message, sender, respond) => {
   if (message?.target === 'offscreen') return false;
+  if (message?.type === 'CHECK_UPDATE') {
+    releaseChecker.check().then(update => respond({ ok: true, update }));
+    return true;
+  }
+  if (message?.type === 'GET_UPDATE_STATUS') {
+    releaseChecker.get().then(update => respond({ ok: true, update }));
+    return true;
+  }
   broker.handle(message, sender).then(respond);
   return true;
 });
@@ -23,5 +32,19 @@ async function detectExistingTabs(force = false) {
 }
 // An extension reload invalidates old isolated contexts; replace those hooks
 // even if a former session record still says enabled. Manual pause still wins.
-chrome.runtime.onInstalled.addListener(() => { void detectExistingTabs(true); });
-chrome.runtime.onStartup.addListener(() => { void detectExistingTabs(); });
+function scheduleUpdateCheck() {
+  chrome.alarms?.create('xiyi-update-check', { delayInMinutes: 1, periodInMinutes: 360 });
+}
+chrome.alarms?.onAlarm?.addListener(alarm => {
+  if (alarm.name === 'xiyi-update-check') void releaseChecker.check();
+});
+chrome.runtime.onInstalled.addListener(() => {
+  void detectExistingTabs(true);
+  scheduleUpdateCheck();
+  void releaseChecker.check();
+});
+chrome.runtime.onStartup.addListener(() => {
+  void detectExistingTabs();
+  scheduleUpdateCheck();
+  void releaseChecker.check();
+});

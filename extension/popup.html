@@ -4,6 +4,10 @@
 <h1>希翼剪贴板同步</h1>
 <p class="intro">外部复制后直接在实验桌面粘贴；容器内的新复制内容会同步回系统剪贴板。</p>
 <div id="status" role="status" aria-live="polite">正在检查当前标签页…</div>
+<section id="update" hidden aria-live="polite">
+<strong id="update-text"></strong>
+<button id="update-open" class="secondary" type="button">查看 GitHub 更新</button>
+</section>
 <button id="toggle" type="button" disabled>恢复当前实验页同步</button>
 <button id="export-log" class="secondary" type="button" disabled>导出当前页诊断日志</button>
 <p class="note">记录最近的启停与错误，不记录剪贴板正文或实验链接参数。</p>
