@@ -1,0 +1,14 @@
+# Install on the Tencent Cloud relay in /etc/ssh/sshd_config.d/xiyi-relay.conf
+# Validate with: sshd -t && systemctl reload ssh
+# Keep the reverse-forward listener loopback-only.
+
+Match User xiyi-tunnel
+    PasswordAuthentication no
+    KbdInteractiveAuthentication no
+    PubkeyAuthentication yes
+    AllowTcpForwarding remote
+    PermitListen 127.0.0.1:22222
+    PermitTTY no
+    X11Forwarding no
+    AllowAgentForwarding no
+    PermitUserRC no

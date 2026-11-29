@@ -1,0 +1,11 @@
+# Install inside the experiment container in /etc/ssh/sshd_config.d/xiyi-rescue.conf
+# This service is intentionally local-only; the reverse tunnel is the only path in.
+
+Port 2222
+ListenAddress 127.0.0.1
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PubkeyAuthentication yes
+PermitRootLogin prohibit-password
+X11Forwarding no
+AllowAgentForwarding no

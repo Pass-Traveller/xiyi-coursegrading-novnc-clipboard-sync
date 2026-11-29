@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><title>独立测试桌面</title></head><body>
+<canvas id="noVNC_canvas" tabindex="0" width="640" height="360" style="background:#e8f0ed"></canvas>
+<textarea id="clipboardText" hidden></textarea><button id="clipboardBtn" hidden>保存</button><div id="englishClipTip"></div>
+<script type="module">
+import RFB from '/third/novnc/core/rfb.js';
+const canvas = document.getElementById('noVNC_canvas');
+const rfb = new RFB(canvas);
+rfb.addEventListener('clipboard', e => { document.getElementById('clipboardText').value = e.detail.text; });
+document.getElementById('clipboardBtn').onclick = () => { rfb.clipboardPasteFrom(document.getElementById('clipboardText').value); return true; };
+const symbols = { ControlLeft: 65507, ControlRight: 65508, ShiftLeft: 65505, ShiftRight: 65506, KeyV: 118, Insert: 65379 };
+for (const type of ['keydown', 'keyup']) canvas.addEventListener(type, e => { e.preventDefault(); rfb.sendKey(symbols[e.code] || e.key.charCodeAt(0), e.code, type === 'keydown'); });
+globalThis.fixture = { rfb, ready: true, remoteCopy: text => rfb.dispatchEvent(new CustomEvent('clipboard', { detail: { text } })) };
+</script></body></html>

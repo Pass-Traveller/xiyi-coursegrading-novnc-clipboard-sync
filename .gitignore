@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.test-artifacts/
+.xlsx-work/
+# Saved pages contain private session parameters; never distribute them.
+*.html
+*_files/
+!extension/*.html
+!tests/fixtures/*.html
+# Runtime diagnostics may contain local session metadata.
+*-diagnostics-*.json

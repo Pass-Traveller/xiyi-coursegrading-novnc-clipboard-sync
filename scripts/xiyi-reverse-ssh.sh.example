@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -eu
+
+# Fill these values locally. Do not commit a private key or password.
+RELAY_USER='xiyi-tunnel'
+RELAY_HOST='REPLACE_WITH_TENCENT_PUBLIC_HOST'
+RELAY_PORT='22'
+KEY_FILE='/root/.ssh/xiyi-reverse'
+
+exec ssh \
+  -i "$KEY_FILE" \
+  -p "$RELAY_PORT" \
+  -N \
+  -T \
+  -o BatchMode=yes \
+  -o ExitOnForwardFailure=yes \
+  -o ServerAliveInterval=30 \
+  -o ServerAliveCountMax=3 \
+  -o StrictHostKeyChecking=yes \
+  -R 127.0.0.1:22222:127.0.0.1:2222 \
+  "$RELAY_USER@$RELAY_HOST"

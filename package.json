@@ -1,0 +1,16 @@
+{
+  "name": "xiyi-clipboard-sync",
+  "version": "1.0.6",
+  "private": true,
+  "description": "CourseGrading noVNC clipboard synchronization for Chrome",
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "test:browser": "node scripts/browser-smoke.cjs",
+    "check": "node scripts/check.cjs",
+    "package": "node scripts/package.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0",
+    "playwright": "^1.64.1"
+  }
+}

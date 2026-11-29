@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "希翼剪贴板同步",
+  "version": "1.0.6",
+  "description": "自动识别学校 CourseGrading 实验桌面并同步 Unicode 文本剪贴板，支持多行文本。",
+  "minimum_chrome_version": "116",
+  "permissions": ["clipboardRead", "clipboardWrite", "offscreen", "storage", "scripting"],
+  "host_permissions": ["http://10.166.24.5/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{
+    "matches": ["http://10.166.24.5/exp/doexpDeskDocker.jsp*"],
+    "js": ["auto-start.js"],
+    "run_at": "document_idle",
+    "all_frames": false
+  }],
+  "action": { "default_title": "希翼剪贴板同步", "default_popup": "popup.html" },
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'self'" }
+}
